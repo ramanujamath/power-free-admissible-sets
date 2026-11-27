@@ -1,0 +1,783 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Fr}{\mathcal{F}_r}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\bb}{\mathbf{b}}
+\renewcommand{\le}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+
+\title{Large power-free admissible sets and universal prime cutoffs}
+\author{Sumit Kumar Jha\\[2pt]
+\small Independent Researcher\\
+\small Plot No.~78, Jal Shakti Vihar, Phi II, Greater Noida, Uttar Pradesh, India\\
+\small \href{mailto:sumitkumarjha75@gmail.com}{\texttt{sumitkumarjha75@gmail.com}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix an integer $r\ge 2$. A set of positive integers is \emph{$r$-admissible} if, for every prime $p$, it misses at least one residue class modulo $p^r$. The $r$-free integers (those divisible by no $r$th power of a prime) form such a set, of density $1/\zeta(r)$. We show that the largest $r$-admissible subset of $\{1,\dots,N\}$ has at least
+\[
+\frac{N}{\zeta(r)}+\Bigl(\frac{r\,(r/\zeta(r))^{1/r}}{r-1}-o(1)\Bigr)\frac{N^{1/r}}{(\log N)^{1/r}(\log\log N)^{(r-1)/r}}
+\]
+elements. For squares this improves the lower bound of van Doorn and Tao by a factor of order $(\log N/\log\log N)^{1/2}$. The construction sifts by the small primes and then restores the admissibility conditions at the larger primes by deleting a controlled number of elements, using incomplete covering systems of congruences. We also determine, up to constant factors, the smallest cutoff $y$ such that removing one arbitrary residue class modulo $q^r$ for each prime $q\le y$ always leaves an $r$-admissible set: it is of order $(N\log\log N/\log N)^{1/r}$. Further results concern admissible sets containing every $r$-free integer, intervals unusually rich in $r$-free integers, admissible sets close to the squarefree integers, and the typical size and Gaussian fluctuations of the sifted sets.
+\end{abstract}
+
+\noindent\textbf{Keywords:} power-free integers; admissible sets; sieve methods; covering congruences; random sieves.\\
+\textbf{Mathematics Subject Classification (2020):} Primary 11N25; Secondary 11N36.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+
+Throughout, $r\ge 2$ is a fixed integer and $N$ is a large positive integer. For real $x\ge 0$ write $[x]=\{n\in\N:1\le n\le x\}$, where $\N=\{1,2,3,\dots\}$.
+
+\begin{definition}\label{def:basic}
+A set $A\subseteq[N]$ is \emph{$r$-admissible} if, for every prime $p$, the reductions of the elements of $A$ modulo $p^r$ do not exhaust $\Z/p^r\Z$. We put
+\[
+M_r(N)=\max\{|A|: A\subseteq[N]\text{ is $r$-admissible}\}.
+\]
+An integer is \emph{$r$-free} if it is divisible by no $p^r$ with $p$ prime. Let $\Fr$ be the set of $r$-free positive integers, $Q_r(x)=|\Fr\cap[x]|$, and $\rho_r=1/\zeta(r)=\prod_p(1-p^{-r})$, the density of $\Fr$.
+\end{definition}
+
+The set $\Fr\cap[N]$ is $r$-admissible, because it misses the class $0$ modulo every $p^r$. Thus $M_r(N)\ge Q_r(N)=\rho_rN+O(N^{1/r})$. Conversely, Selberg's sieve gives $M_r(N)\le\rho_rN+O(N^{2/(r+1)})$ (Appendix~\ref{app:selberg}). The question is how large the excess $M_r(N)-\rho_rN$ can be. A related quantity measures how many integers can be \emph{added} to the $r$-free integers:
+\[
+E_r(N)=\max\bigl\{|A|-Q_r(N): \Fr\cap[N]\subseteq A\subseteq[N],\ A\text{ is $r$-admissible}\bigr\}.
+\]
+
+For squares, admissible sets arise in questions of Erd\H{o}s about sequences whose translates contain many squarefree numbers: a translate $x+A$ can consist entirely of squarefree numbers only if $A$ is $2$-admissible. Van Doorn and Tao~\cite[Theorem~9]{vDT} proved
+\[
+M_2(N)-\rho_2N\gg \frac{\sqrt N}{\log N}
+\]
+by averaging over residue profiles at the primes up to $\sqrt N$.
+
+\subsection{The scales}
+
+For $N>e^e$ define
+\begin{equation}\label{eq:scales}
+T_r(N)=\frac{N^{1/r}}{(\log N)^{1/r}(\log\log N)^{(r-1)/r}},\qquad
+U_r(N)=\Bigl(\frac{N\log\log N}{\log N}\Bigr)^{1/r}=T_r(N)\log\log N,
+\end{equation}
+and the constant
+\begin{equation}\label{eq:ar}
+a_r=\frac{(r\rho_r)^{1/r}}{r-1}.
+\end{equation}
+The scale $U_r(N)$ is the natural size of a prime cutoff (Theorem~\ref{thm:cutoff}); the scale $T_r(N)$ is the size of the excess we obtain (Theorem~\ref{thm:main}).
+
+\subsection{Sifted sets and the universal cutoff}
+
+The admissible sets of interest are built by sifting. A \emph{profile} up to $y$ is a choice $\bb=(b_q)_{q\le y}$ of one residue class $b_q\in\Z/q^r\Z$ for each prime $q\le y$. Its \emph{sifted set} is
+\[
+S_y(\bb)=\{n\in[N]: n\not\equiv b_q \pmod{q^r}\text{ for every prime }q\le y\}.
+\]
+The \emph{zero profile} $\mathbf 0$ has $b_q=0$ for all $q$; its sifted set
+\[
+B_r(N,y)=S_y(\mathbf 0)=\{n\in[N]: q^r\nmid n\text{ for every prime }q\le y\}
+\]
+contains every $r$-free integer up to $N$. By construction $S_y(\bb)$ meets the admissibility condition at each prime $q\le y$; the question is whether it also does so at the primes $p>y$. Primes with $p^r>N$ never matter, since $[N]$ misses the class $0$ modulo $p^r$.
+
+\begin{definition}\label{def:Y}
+Let $Y_r(N)$ be the least positive integer $Y$ such that every set $A\subseteq[N]$ which misses some class modulo $q^r$ for each prime $q\le Y$ is $r$-admissible.
+\end{definition}
+
+This number exists, since $Y=\lfloor N^{1/r}\rfloor$ has the property. Because every such $A$ lies in some sifted set and subsets of admissible sets are admissible, $Y_r(N)$ is equally the least $Y$ for which \emph{every} sifted set $S_Y(\bb)$ is $r$-admissible. We call $Y_r(N)$ the \emph{universal cutoff}: above it, admissibility is automatic, whatever classes are removed.
+
+\subsection{Main results}
+
+\begin{theorem}[Large admissible sets]\label{thm:main}
+For every fixed integer $r\ge 2$,
+\begin{align}
+\liminf_{N\to\infty}\frac{M_r(N)-\rho_rN}{T_r(N)}&\ge r\,a_r,\label{eq:main1}\\
+\liminf_{N\to\infty}\frac{E_r(N)}{T_r(N)}&\ge a_r.\label{eq:main2}
+\end{align}
+\end{theorem}
+
+For squares, $\rho_2=6/\pi^2$ and $a_2=\sqrt{12}/\pi$, so
+\[
+\liminf_{N\to\infty}\frac{M_2(N)-6N/\pi^2}{\sqrt{N/(\log N\log\log N)}}\ge\frac{2\sqrt{12}}{\pi}\approx 2.205.
+\]
+This improves the order of the bound in~\cite{vDT} by a factor $\sqrt{\log N/\log\log N}$.
+
+The two parts of Theorem~\ref{thm:main} have different proofs. Part~\eqref{eq:main2} comes from the explicit set $B_r(N,y)$ at a cutoff $y$ slightly above $Y_r(N)$: no residue classes need to be optimised and no $r$-free integer is lost. Part~\eqref{eq:main1} starts from a sieve at a \emph{smaller} cutoff, where the sifted set is larger but not yet admissible, and then deletes a few elements to restore admissibility (Lemma~\ref{lem:deletion}). The factor $r$ in~\eqref{eq:main1} measures the gain from these deletions. Proposition~\ref{prop:controlled} shows that the larger constant can be approached by sets differing from $\Fr\cap[N]$ in only $O(T_r(N))$ elements.
+
+\begin{theorem}[Order of the universal cutoff]\label{thm:cutoff}
+For every fixed integer $r\ge2$,
+\begin{equation}\label{eq:cutoff}
+(r-1)\rho_r\le\liminf_{N\to\infty}\frac{Y_r(N)^r\log N}{N\log\log N}\le\limsup_{N\to\infty}\frac{Y_r(N)^r\log N}{N\log\log N}\le r\rho_r.
+\end{equation}
+More precisely, for fixed $C>0$ put
+\begin{equation}\label{eq:yC}
+y=y_C(N)=\Bigl(\frac{CN\log\log N}{\log N}\Bigr)^{1/r}=C^{1/r}U_r(N).
+\end{equation}
+If $C>r\rho_r$, every sifted set $S_y(\bb)$ is $r$-admissible for all sufficiently large $N$. If $0<C<(r-1)\rho_r$ and the classes $b_q$ are chosen independently and uniformly at random, then
+\begin{equation}\label{eq:randomfail}
+\PP\bigl(S_y(\bb)\text{ is $r$-admissible}\bigr)\le N^{1-(r-1)\rho_r/C+o(1)}=o(1).
+\end{equation}
+\end{theorem}
+
+For squares, $Y_2(N)\big/\sqrt{N\log\log N/\log N}$ eventually lies between $\sqrt6/\pi-o(1)$ and $\sqrt{12}/\pi+o(1)$. The order of the universal cutoff is therefore known, but not its asymptotic constant. Theorem~\ref{thm:cutoff} is a statement about \emph{all} profiles; it does not say that the profiles giving the largest sifted sets fail to be admissible below this scale.
+
+\subsection{Further results}
+
+The remaining sections develop consequences of the same methods; they are independent of one another.
+\begin{itemize}[leftmargin=2em]
+\item \emph{Controlled changes} (Proposition~\ref{prop:controlled}, Corollary~\ref{cor:budget}). One can trade the number of $r$-free integers removed against the net gain, interpolating between the constants $a_r$ and $ra_r$.
+\item \emph{Limits of the covering method} (Proposition~\ref{prop:capacity}). The constant $r\rho_r$ in Theorem~\ref{thm:cutoff} is the best that the covering certificates of Section~\ref{sec:covers} can give.
+\item \emph{Intervals} (Corollary~\ref{cor:intervals}). Every dyadic block $[X,2X]$ with $X\ge\exp(BU_r(N))$ contains an interval of length $N$ with at least $\rho_rN+(ra_r-\eta)T_r(N)$ $r$-free integers.
+\item \emph{Sets close to the squarefree integers} (Theorem~\ref{thm:rigidity}). A $2$-admissible set that loses few squarefree integers must miss the class $0$ modulo $p^2$ for all small primes $p$; this limits how many non-squarefree integers it can contain. In particular $E_2(N)\ll N^{2/3}/\log N$.
+\item \emph{Typical sifted sets} (Theorem~\ref{thm:typical}). At a cutoff above the universal one, almost all profiles give an excess of order $T_r(N)$, and the sizes have Gaussian fluctuations of order $N^{1/(2r)}$.
+\end{itemize}
+Neither the optimal order of $M_r(N)-\rho_rN$ nor the asymptotic constant of $Y_r(N)$ is determined here.
+
+\subsection{Method and relation to earlier work}
+
+The key device is a \emph{covering}: classes $c_q$ modulo $q^r$, for $q$ in a small set of primes, whose union contains an interval of indices $\{0,1,\dots,L-1\}$. By the Chinese remainder theorem such a covering forces each sifted set to miss a whole residue class modulo $p^r$ at every larger prime $p$ (Lemma~\ref{lem:transfer}). Coverings are built in two steps: random classes at a few primes leave a controlled number of indices uncovered, and further primes cover the leftover indices one at a time (Lemma~\ref{lem:construction}). This classical construction appears in the study of long runs of non-squarefree integers; see Grimmett~\cite[Appendix~1]{Grimmett}. For squares, the transfer step also appears in Kitamura's Lean development~\cite{Kitamura}, together with admissibility repair by deletion and constructions retaining every squarefree integer.
+
+The new ingredient is a quantitative treatment of \emph{incomplete} coverings (Lemma~\ref{lem:deletion}). When the covering of the index interval is incomplete, each uncovered index costs one deleted element, and the resulting bound on deletions is uniform over all profiles. Optimising it gives the constant $ra_r$ in Theorem~\ref{thm:main}; applied to the zero profile it gives Proposition~\ref{prop:controlled}. The lower bound in Theorem~\ref{thm:cutoff} uses the decay rate of covering probabilities in the random sieve, due to Grimmett~\cite[Theorem~3]{Grimmett}; Section~\ref{sec:lower} proves the finite, uniform version needed here. Jiang~\cite[Proposition~5.1]{Jiang} studies the corresponding minimal covering modulus; Section~\ref{sec:capacity} gives a self-contained proof of the capacity bound that we need.
+
+Section~\ref{sec:intervals} quantifies the translation and averaging argument of van Doorn and Tao~\cite[Lemma~10 and Sections~4.2--4.3]{vDT}. Section~\ref{sec:rigidity} combines a residue-class forcing observation, also used by Ho~\cite{Ho}, with an elementary count of squarefree integers in classes modulo $p^2$. Section~\ref{sec:typical} transfers the moment and Gaussian theorems of Gorodetsky, Mangerel and Rodgers~\cite{GMR} to truncated sieves by a mean-square comparison. These applications do not give new estimates for squarefree integers in progressions or a new limit theorem for the full power-free sieve.
+
+\subsection{Notation}\label{sec:notation}
+
+The letters $p$ and $q$ always denote primes, $q_1<q_2<\cdots$ is the sequence of all primes, and $\pi(x)$ counts primes up to $x$. We write $(a,b)$ and $\operatorname{lcm}(a,b)$ for the greatest common divisor and least common multiple, $\lfloor x\rfloor$ and $\lceil x\rceil$ for the floor and ceiling, and $u_+=\max\{u,0\}$. Empty products equal $1$. The M\"obius function $\mu$ satisfies $\mu(1)=1$, $\mu(n)=0$ if $n$ is divisible by a prime square, and $\mu(n)=(-1)^k$ if $n$ is a product of $k$ distinct primes. Euler's function $\varphi(n)$ counts the integers in $[n]$ coprime to $n$, and $J_r(d)=d^r\prod_{p\mid d}(1-p^{-r})$ is Jordan's totient; for squarefree $d$, $J_r(d)=\prod_{p\mid d}(p^r-1)$. The indicator of a set or event $E$ is $\one_E$. For sets, $A\triangle B=(A\setminus B)\cup(B\setminus A)$.
+
+We use the partial products and prime tails
+\[
+\rho_r(y)=\prod_{q\le y}(1-q^{-r}),\qquad \rho_{r,s}=\prod_{i\le s}(1-q_i^{-r}),\qquad P_m=\prod_{i\le m}q_i,\qquad \omega_r(z)=\sum_{q>z}q^{-r},
+\]
+with $\rho_{r,0}=1$, and $W_r(z)=\prod_{q\le z}q^r$. Note that $\rho_{r,s}$ decreases to $\rho_r$ as $s\to\infty$.
+
+Probabilities $\PP$, expectations $\E$ and variances $\Var$ always refer to choosing the classes $b_q$ (or $c_q$) independently and uniformly; equivalently, to counting profiles with equal weight.
+
+For $g>0$, both $f=O(g)$ and $f\ll g$ mean $|f|\le Kg$ for some constant $K$; $f\gg g$ means $g\ll f$, and $f\asymp g$ means $f\ll g\ll f$. Subscripts on $O$, $\ll$ and $o$ indicate the parameters the implied constants may depend on; dependence on $r$ is always allowed and usually not shown. We write $f=o(g)$ if $f/g\to0$ and $f\sim g$ if $f/g\to1$. Limits are as $N\to\infty$ unless stated otherwise, with all auxiliary parameters held fixed. Logarithms are natural.
+
+We use the prime number theorem in the forms $\pi(x)\sim x/\log x$ and $\log P_m=\sum_{i\le m}\log q_i\sim m\log m$, and its consequences
+\begin{equation}\label{eq:tail}
+\omega_r(y)=\sum_{p>y}p^{-r}\sim\frac{1}{(r-1)y^{r-1}\log y},\qquad
+\rho_r(y)=\rho_r\bigl(1+(1+o(1))\,\omega_r(y)\bigr)\qquad(y\to\infty).
+\end{equation}
+
+\section{Coverings and the upper bound for the cutoff}\label{sec:covers}
+
+Let $Q$ be a finite set of primes and $P(Q)=\prod_{q\in Q}q$. For an integer $L\ge0$, a \emph{covering of length $L$ by $Q$} is a choice of classes $c_q$ modulo $q^r$ ($q\in Q$) with
+\begin{equation}\label{eq:cover}
+\{0,1,\dots,L-1\}\subseteq\bigcup_{q\in Q}(c_q+q^r\Z).
+\end{equation}
+
+\begin{lemma}[Covering transfer; cf.~\cite{Kitamura}]\label{lem:transfer}
+Suppose $Q$ admits a covering of length $L$, $P(Q)\le y$ and $Ly^r\ge N$. Then $S_y(\bb)$ is $r$-admissible for every profile $\bb$ up to $y$.
+\end{lemma}
+
+\begin{proof}
+The conditions at primes $q\le y$ hold by definition of $S_y(\bb)$, so fix a prime $p>y$. Every $q\in Q$ satisfies $q\le P(Q)\le y$, so $b_q$ is defined. By the Chinese remainder theorem there is an integer $1\le a\le P(Q)^r$ with
+\[
+a\equiv b_q-c_qp^r\pmod{q^r}\qquad(q\in Q).
+\]
+In particular $a\le y^r<p^r$. The elements of $[N]$ in the class $a$ modulo $p^r$ are $a+jp^r$ with $j\ge0$, and $jp^r<N\le Ly^r<Lp^r$ forces $j<L$. By~\eqref{eq:cover} some $q\in Q$ has $j\equiv c_q\pmod{q^r}$, and then $a+jp^r\equiv b_q\pmod{q^r}$. So $a+jp^r\notin S_y(\bb)$: the whole class $a$ modulo $p^r$ is missing from $S_y(\bb)$.
+\end{proof}
+
+\begin{lemma}[Building a covering]\label{lem:construction}
+Let $0\le s<m$ be integers. The first $m$ primes admit a covering of length
+\[
+L=\Bigl\lfloor\frac{m-s}{\rho_{r,s}}\Bigr\rfloor.
+\]
+In particular, coverings of length $(\zeta(r)+o(1))m$ by the first $m$ primes exist as $m\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Choose classes for $q_1,\dots,q_s$ independently and uniformly. Each index $0\le j<L$ is uncovered with probability $\rho_{r,s}$, so the expected number of uncovered indices is $L\rho_{r,s}\le m-s$. Fix a choice leaving at most $m-s$ uncovered indices, and assign to each of them one of the remaining primes $q_{s+1},\dots,q_m$, using the index itself as that prime's class. For the last assertion let $s\to\infty$ with $s=o(m)$.
+\end{proof}
+
+\begin{proposition}[Upper bound for the cutoff]\label{prop:upper}
+If $C>r\rho_r$ is fixed and $y=y_C(N)$ is as in~\eqref{eq:yC}, then every $S_y(\bb)$ is $r$-admissible for all sufficiently large $N$.
+\end{proposition}
+
+\begin{proof}
+Since $\rho_{r,s}\to\rho_r$, we can fix $s$ with $r\rho_{r,s}<C$ and then $\eta\in(0,1)$ with $(1-\eta)C>r\rho_{r,s}$. Put
+\[
+m=\Bigl\lfloor\frac{(1-\eta)\log N}{r\log\log N}\Bigr\rfloor,\qquad L=\Bigl\lfloor\frac{m-s}{\rho_{r,s}}\Bigr\rfloor.
+\]
+The prime number theorem gives $\log P_m\sim m\log m\sim\frac{1-\eta}{r}\log N$, while $\log y\sim\frac1r\log N$. Hence $P_m\le y$ for large $N$, and
+\[
+\frac{Ly^r}{N}=L\cdot\frac{C\log\log N}{\log N}\longrightarrow\frac{(1-\eta)C}{r\rho_{r,s}}>1.
+\]
+Lemmas~\ref{lem:construction} and~\ref{lem:transfer} complete the proof.
+\end{proof}
+
+\begin{corollary}[Exact finite optimisation]\label{cor:exact}
+If $y\ge Y_r(N)$ (for instance, if $y$ satisfies the hypotheses of Lemma~\ref{lem:transfer}), then
+\begin{equation}\label{eq:exact}
+M_r(N)=\max_{\bb}|S_y(\bb)|\ge N\rho_r(y).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Every $S_y(\bb)$ is admissible, and every admissible set lies in some $S_y(\bb)$ (take $b_q$ to be a class it misses). This proves the equality. For uniformly random $\bb$, each $n\in[N]$ survives with probability $\rho_r(y)$, so $\E|S_y(\bb)|=N\rho_r(y)$, and the maximum is at least the mean.
+\end{proof}
+
+\section{Large admissible sets}\label{sec:main}
+
+\subsection{Direct averaging}
+
+At a cutoff $y=y_C(N)$ with $C>r\rho_r$, Corollary~\ref{cor:exact} and~\eqref{eq:tail} already give an excess of order $T_r(N)$. Indeed, $\log y\sim\frac1r\log N$ and $y^{r}=CN\log\log N/\log N$, so
+\begin{equation}\label{eq:gain}
+N\rho_r(y)-\rho_rN=(1+o(1))\rho_rN\,\omega_r(y)=\bigl(\kappa_r(C)+o(1)\bigr)T_r(N),\qquad \kappa_r(C)=\frac{r\rho_r}{r-1}C^{-(r-1)/r}.
+\end{equation}
+Since $\kappa_r(r\rho_r)=a_r$, letting $C\downarrow r\rho_r$ gives $\liminf (M_r(N)-\rho_rN)/T_r(N)\ge a_r$. The rest of this section improves the constant to $ra_r$ by working below the universal cutoff, where the sifted sets are larger, and paying for admissibility with deletions.
+
+\subsection{Incomplete coverings}
+
+\begin{lemma}[Partial covering and deletion]\label{lem:deletion}
+Let $0\le s<m$ be integers and $y\ge P_m$. Put $t=m-s$ and $R=\rho_{r,s}$. Every profile $\bb$ up to $y$ admits an $r$-admissible subset $A\subseteq S_y(\bb)$ with
+\begin{equation}\label{eq:Delta}
+|S_y(\bb)\setminus A|\le\Delta_r(N;y,m,s):=\sum_{\substack{y<p\\ p^r\le N}}\Bigl(\Bigl\lfloor R\Bigl\lceil\frac{N}{p^r}\Bigr\rceil\Bigr\rfloor-t\Bigr)_+.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:MDelta}
+M_r(N)\ge N\rho_r(y)-\Delta_r(N;y,m,s).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a prime $p>y$ with $p^r\le N$ and put $L=\lceil N/p^r\rceil$. As in the proof of Lemma~\ref{lem:construction}, choose classes $c_q$ for $q=q_1,\dots,q_s$ leaving at most $\lfloor RL\rfloor$ of the indices $0,\dots,L-1$ uncovered. Assign the remaining $t$ primes $q_{s+1},\dots,q_m$ to distinct uncovered indices (with arbitrary classes if fewer than $t$ indices remain). At most $(\lfloor RL\rfloor-t)_+$ indices are then left uncovered.
+
+Since $P_m\le y$, the primes $q_1,\dots,q_m$ are at most $y$, and the Chinese remainder theorem gives $1\le a_p\le P_m^r<p^r$ with
+\[
+a_p\equiv b_q-c_qp^r\pmod{q^r}\qquad(q=q_1,\dots,q_m).
+\]
+Every element of $[N]$ congruent to $a_p$ modulo $p^r$ has the form $a_p+jp^r$ with $0\le j<L$. As in the proof of Lemma~\ref{lem:transfer}, each covered index $j$ gives an element excluded from $S_y(\bb)$. Hence the class $a_p$ modulo $p^r$ meets $S_y(\bb)$ in at most $(\lfloor RL\rfloor-t)_+$ elements.
+
+Let $A$ be $S_y(\bb)$ with these intersections removed, for all primes $y<p\le N^{1/r}$. The number of deleted elements is at most the sum~\eqref{eq:Delta}. The set $A$ misses the class $a_p$ at each such $p$, misses $b_q$ at each $q\le y$, and primes with $p^r>N$ impose no condition. So $A$ is admissible. Finally, the deletion bound does not depend on $\bb$, and the average of $|S_y(\bb)|$ over profiles is $N\rho_r(y)$; this gives~\eqref{eq:MDelta}.
+\end{proof}
+
+\begin{lemma}[Size of the deletion budget]\label{lem:budget}
+Fix an integer $s\ge0$, put $R=\rho_{r,s}$ and $d=(rR)^{1/r}$, and fix $c\in(0,d)$. Let $y=cU_r(N)$ and let $m$ be the largest integer with $P_m\le y$. Then $m>s$ for large $N$, and
+\begin{equation}\label{eq:budget}
+\frac{\Delta_r(N;y,m,s)}{T_r(N)}=\frac{rR}{r-1}\bigl(c^{1-r}-d^{1-r}\bigr)-(d-c)+o(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $U=U_r(N)$ and $T=T_r(N)$. By the prime number theorem,
+\[
+t:=m-s\sim\frac{\log N}{r\log\log N},\qquad z:=\Bigl(\frac{RN}{t}\Bigr)^{1/r}\sim dU.
+\]
+A summand in~\eqref{eq:Delta} is nonzero only if $R\lceil N/p^r\rceil\ge t+1$; since $R\le1$ this implies $RN/p^r\ge t$, that is, $p\le z$. For $y<p\le z$ the summand equals $RN/p^r-t+O(1)$. Hence
+\[
+\Delta_r(N;y,m,s)=RN\sum_{y<p\le z}p^{-r}-t\bigl(\pi(z)-\pi(y)\bigr)+O\bigl(\pi(z)\bigr).
+\]
+Both $y$ and $z$ are of exact order $U$ and $\log y\sim\log z\sim\frac1r\log N$, so by~\eqref{eq:tail} and $U^{r}=N\log\log N/\log N$,
+\[
+RN\sum_{y<p\le z}p^{-r}=\frac{rRN}{(r-1)\log N}\bigl(y^{1-r}-z^{1-r}\bigr)(1+o(1))=\Bigl(\frac{rR}{r-1}(c^{1-r}-d^{1-r})+o(1)\Bigr)T,
+\]
+and $t(\pi(z)-\pi(y))=(d-c+o(1))\,U/\log\log N=(d-c+o(1))T$. Finally $\pi(z)\ll U/\log N=o(T)$.
+\end{proof}
+
+\begin{proof}[Proof of~\eqref{eq:main1}]
+Fix $c\in(0,(r\rho_r)^{1/r})$ and an integer $s\ge0$, and use the notation of Lemma~\ref{lem:budget}; note $c<(r\rho_r)^{1/r}\le d$. By~\eqref{eq:tail}, $N\rho_r(y)-\rho_rN=(\frac{r\rho_r}{r-1}c^{1-r}+o(1))T_r(N)$, as in~\eqref{eq:gain}. Combining this with~\eqref{eq:MDelta}, \eqref{eq:budget} and $d^r=rR$ gives
+\[
+\liminf_{N\to\infty}\frac{M_r(N)-\rho_rN}{T_r(N)}\ge\frac{rd}{r-1}-c-\frac{r(R-\rho_r)}{r-1}c^{1-r}.
+\]
+Keep $c$ fixed and let $s\to\infty$: then $R\to\rho_r$ and $d\to(r\rho_r)^{1/r}$, and the right-hand side tends to $ra_r-c$. Now let $c\downarrow0$.
+\end{proof}
+
+\subsection{Keeping every \texorpdfstring{$r$}{r}-free integer}
+
+\begin{proposition}[Counting the added elements]\label{prop:added}
+If $y\ge1$ and $y^{2r}>N$, then
+\begin{equation}\label{eq:added}
+|B_r(N,y)|-Q_r(N)=\sum_{y<p\le N^{1/r}}Q_r\bigl(\lfloor N/p^r\rfloor\bigr).
+\end{equation}
+For every fixed $C>0$ and $y=y_C(N)$, this equals $(\kappa_r(C)+o(1))T_r(N)$.
+\end{proposition}
+
+\begin{proof}
+Since $\Fr\cap[N]\subseteq B_r(N,y)$, the left side counts the non-$r$-free $n\in B_r(N,y)$. For such $n$ some prime $p>y$ has $p^r\mid n$. There cannot be two such primes, and $p^{2r}\nmid n$, because $y^{2r}>N$. So $n=p^rk$ with $p$ unique and $k$ $r$-free. Conversely, every $p^rk\le N$ with $p>y$ and $k$ $r$-free lies in $B_r(N,y)\setminus\Fr$. This proves~\eqref{eq:added}.
+
+For the asymptotic we use the elementary estimate
+\begin{equation}\label{eq:Qr}
+Q_r(x)=\rho_rx+O(x^{1/r})\qquad(x\ge1),
+\end{equation}
+which follows from $Q_r(x)=\sum_{d\le x^{1/r}}\mu(d)\lfloor x/d^r\rfloor$. Put $X=N^{1/r}$. By~\eqref{eq:added},
+\[
+|B_r(N,y)|-Q_r(N)=\rho_rN\sum_{y<p\le X}p^{-r}+O\Bigl(N^{1/r}\sum_{y<p\le X}\frac1p\Bigr).
+\]
+At $y=y_C(N)$ we have $\log(X/y)=O(\log\log N)$, so Mertens' theorem gives $\sum_{y<p\le X}1/p\ll\log\log N/\log N$, and the error term is $o(T_r(N))$. Extending the main sum to all $p>y$ costs $O(N^{1/r}/\log N)=o(T_r(N))$, and~\eqref{eq:gain} finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of~\eqref{eq:main2}]
+For fixed $C>r\rho_r$, Proposition~\ref{prop:upper} makes $B_r(N,y)=S_y(\mathbf 0)$ admissible at $y=y_C(N)$, and it contains $\Fr\cap[N]$. Proposition~\ref{prop:added} gives $E_r(N)\ge(\kappa_r(C)+o(1))T_r(N)$. Let $C\downarrow r\rho_r$.
+\end{proof}
+
+\begin{remark}
+Neither part of Theorem~\ref{thm:main} needs more about $Q_r(N)$ than~\eqref{eq:Qr}. Part~\eqref{eq:main1} compares with $\rho_rN$ directly, and part~\eqref{eq:main2} compares with the exact count $Q_r(N)$. In particular no zero-free region for $\zeta$ is used.
+\end{remark}
+
+\subsection{Controlled changes to the \texorpdfstring{$r$}{r}-free integers}
+
+For $A\subseteq[N]$ let
+\[
+D_r(A)=|(\Fr\cap[N])\setminus A|,\qquad G_r(A)=|A\setminus\Fr|,
+\]
+the numbers of $r$-free integers removed and of non-$r$-free integers added.
+Then $|A|-Q_r(N)=G_r(A)-D_r(A)$. Applying Lemma~\ref{lem:deletion} to the zero profile gives the following.
+
+\begin{proposition}[Controlled changes]\label{prop:controlled}
+Fix $0<\tau<1$ and $\varepsilon>0$. For all sufficiently large $N$ there is an $r$-admissible $A\subseteq[N]$ with
+\begin{align}
+D_r(A)&\le\bigl[a_r\bigl(\tau^{1-r}-r+(r-1)\tau\bigr)+\varepsilon\bigr]T_r(N),\label{eq:D}\\
+|A|-Q_r(N)&\ge\bigl[a_r\bigl(r-(r-1)\tau\bigr)-\varepsilon\bigr]T_r(N),\label{eq:net}\\
+G_r(A)&\le\bigl[a_r\tau^{1-r}+\varepsilon\bigr]T_r(N).\label{eq:G}
+\end{align}
+In particular, for every $\eta>0$ there are admissible sets with net gain $|A|-Q_r(N)\ge(ra_r-\eta)T_r(N)$ and $|A\triangle(\Fr\cap[N])|=O_\eta(T_r(N))$.
+\end{proposition}
+
+\begin{proof}
+Put $c=\tau(r\rho_r)^{1/r}$, $y=cU_r(N)$ and $B=B_r(N,y)$. Proposition~\ref{prop:added} (which does not need $B$ to be admissible) gives $|B|-Q_r(N)=(a_r\tau^{1-r}+o(1))T_r(N)$, since $\frac{r\rho_r}{r-1}c^{1-r}=a_r\tau^{1-r}$. Fix $s\ge0$, put $R=\rho_{r,s}$, $d=(rR)^{1/r}\ge(r\rho_r)^{1/r}>c$, and take $m$ maximal with $P_m\le y$. By Lemma~\ref{lem:budget}, $\Delta_r(N;y,m,s)/T_r(N)$ tends to $\frac{rR}{r-1}(c^{1-r}-d^{1-r})-(d-c)$, and as $s\to\infty$ this limit tends to $a_r(\tau^{1-r}-r+(r-1)\tau)$. Choose $s$ large in terms of $r,\tau,\varepsilon$, then $N$ large. Lemma~\ref{lem:deletion} gives an admissible $A\subseteq B$ with $H=|B\setminus A|\le\Delta_r(N;y,m,s)$. Because $B$ contains every $r$-free integer up to $N$,
+\[
+D_r(A)\le H,\qquad G_r(A)\le|B|-Q_r(N),\qquad |A|-Q_r(N)=|B|-Q_r(N)-H,
+\]
+and~\eqref{eq:D}--\eqref{eq:G} follow. For the last assertion take $\tau$ and $\varepsilon$ small in terms of $\eta$ and use $|A\triangle(\Fr\cap[N])|=D_r(A)+G_r(A)$.
+\end{proof}
+
+For squares the parameter $\tau$ can be eliminated. For $\delta\ge0$ let
+\[
+E_2(N,\delta)=\max\bigl\{|A|-Q_2(N): A\subseteq[N]\text{ is $2$-admissible},\ D_2(A)\le\delta T_2(N)\bigr\},
+\]
+so that $E_2(N,0)=E_2(N)$.
+
+\begin{corollary}[Squarefree deletion budget]\label{cor:budget}
+For each fixed $\delta\ge0$, with $a=a_2=\sqrt{12}/\pi$,
+\begin{equation}\label{eq:budget2}
+\liminf_{N\to\infty}\frac{E_2(N,\delta)}{T_2(N)}\ge a-\frac\delta2+\frac12\sqrt{\delta^2+4a\delta}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The case $\delta=0$ is~\eqref{eq:main2}. Let $\delta>0$. For $r=2$ the coefficient in~\eqref{eq:D} is $a(1-\tau)^2/\tau$, which decreases from $\infty$ to $0$ on $(0,1)$; let $\tau_\delta$ be the unique solution of $a(1-\tau_\delta)^2/\tau_\delta=\delta$. For any fixed $\tau\in(\tau_\delta,1)$ the coefficient is less than $\delta$, so for small $\varepsilon$ the set of Proposition~\ref{prop:controlled} satisfies $D_2(A)\le\delta T_2(N)$, and~\eqref{eq:net} gives the lower constant $a(2-\tau)-\varepsilon$. Let $\varepsilon\downarrow0$ and $\tau\downarrow\tau_\delta$. Solving the quadratic equation for $\tau_\delta$ gives $a(2-\tau_\delta)$ equal to the right side of~\eqref{eq:budget2}.
+\end{proof}
+
+The right side of~\eqref{eq:budget2} increases from $a$ to $2a$ as $\delta$ runs from $0$ to $\infty$. It is a lower bound achieved by this construction; we do not claim it is optimal.
+
+\section{The lower bound for the cutoff}\label{sec:lower}
+
+We prove a finite, uniform version of the upper half of Grimmett's large-deviation estimate for the random sieve~\cite{Grimmett}. Its role is to show that, below the scale $(r-1)\rho_r$, random profiles leave no residue class empty at the first prime above the cutoff.
+
+\begin{lemma}[Covering probability]\label{lem:coverprob}
+Let $L\ge1$ be an integer and $Q$ a finite set of primes, and choose classes $c_q$ modulo $q^r$ ($q\in Q$) independently and uniformly. There is a function $\epsilon_r(L)\to0$, not depending on $Q$, with
+\begin{equation}\label{eq:coverprob}
+\PP\Bigl([L]\subseteq\bigcup_{q\in Q}(c_q+q^r\Z)\Bigr)\le\exp\bigl(-((r-1)\rho_r-\epsilon_r(L))\,L\log L\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $z\ge2$ and first reveal the classes $c_q$ with $q\le L^{1/r}$. The classes with $q\le z$ leave at least $\rho_rL-W_r(z)$ indices of $[L]$ uncovered: each complete block of $W_r(z)$ consecutive integers contains exactly $W_r(z)\rho_r(z)\ge W_r(z)\rho_r$ survivors, by the Chinese remainder theorem. This remains true if some primes $q\le z$ are absent from $Q$, since fewer classes leave more survivors. The revealed classes with $z<q\le L^{1/r}$ cover at most $L\,\omega_r(z)+\pi(L^{1/r})$ further indices. Given $\delta\in(0,\rho_r)$, choose $z$ with $\omega_r(z)<\delta/2$; then for all large $L$, at least $h=\lfloor(\rho_r-\delta)L\rfloor$ indices remain uncovered, whatever the revealed classes and whatever $Q$. We may assume $h\ge1$.
+
+Select $h$ of these indices. For $q>L^{1/r}$ a class modulo $q^r$ contains at most one element of $[L]$. So if all $h$ selected indices are covered, they are covered by $h$ distinct primes of $Q$ exceeding $L^{1/r}$, one index each. A union bound over the possible assignments gives, conditionally on the revealed classes,
+\begin{equation}\label{eq:esym}
+\PP(\text{all selected indices covered})\le h!\,e_h\bigl((q^{-r})_{q\in Q,\,q>L^{1/r}}\bigr),
+\end{equation}
+where $e_h$ is the $h$th elementary symmetric function (the sum of the products of $h$ distinct entries). For every $t>0$,
+\[
+e_h\bigl((q^{-r})\bigr)\le t^{-h}\prod_{q}(1+tq^{-r})\le t^{-h}\prod_{n=1}^\infty\Bigl(1+\frac{t}{n^r}\Bigr).
+\]
+Take $t=h^r$. Since $x\mapsto\log(1+(h/x)^r)$ is positive and decreasing on $(0,\infty)$,
+\[
+\sum_{n\ge1}\log\bigl(1+(h/n)^r\bigr)\le\int_0^\infty\log\bigl(1+(h/x)^r\bigr)\,dx=K_rh,\qquad K_r=\int_0^\infty\log(1+u^{-r})\,du=\frac{\pi}{\sin(\pi/r)}.
+\]
+With $h!\le h^h$, the probability of a complete covering is at most $\exp(-(r-1)h\log h+K_rh)$. Divide the exponent by $L\log L$ and let $L\to\infty$, then let $\delta\downarrow0$. None of the estimates depends on $Q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cutoff}]
+\emph{Lower bound and~\eqref{eq:randomfail}.} Fix $0<C<(r-1)\rho_r$, let $y=y_C(N)$, and let $p$ be the least prime exceeding $y$; by the prime number theorem $p/y\to1$. Put $L=\lfloor N/p^r\rfloor\sim\log N/(C\log\log N)$. Each residue class modulo $p^r$ has at least $L$ representatives in $[N]$; fix a class and write its first $L$ representatives as $a+jp^r$ with $0\le j<L$. For each prime $q\le y$, multiplication by $p^r$ is invertible modulo $q^r$, so the condition $a+jp^r\equiv b_q\pmod{q^r}$ singles out one class of indices $j$ modulo $q^r$, and these classes are independent and uniform. If the class $a$ modulo $p^r$ is missing from $S_y(\bb)$, these classes cover all $L$ indices. By Lemma~\ref{lem:coverprob} (applied to a shifted index interval) this has probability at most $\exp(-((r-1)\rho_r-o(1))L\log L)$. A union bound over the $p^r$ classes (no independence between classes is needed) gives
+\[
+\PP\bigl(S_y(\bb)\text{ misses a class modulo }p^r\bigr)\le p^r\exp\bigl(-((r-1)\rho_r-o(1))L\log L\bigr).
+\]
+Now $\log p^r=(1+o(1))\log N$ and $L\log L=(C^{-1}+o(1))\log N$. Since admissibility requires a missing class at this $p$, \eqref{eq:randomfail} follows. In particular some profile gives an inadmissible $S_y(\bb)$ for large $N$, so $Y_r(N)>y$; letting $C\uparrow(r-1)\rho_r$ gives the lower bound in~\eqref{eq:cutoff}.
+
+\emph{Upper bound.} Proposition~\ref{prop:upper}, applied with $\lceil y\rceil$ in place of $y$, gives $Y_r(N)\le\lceil y_C(N)\rceil$ for every fixed $C>r\rho_r$ and large $N$.
+\end{proof}
+
+\section{The capacity of covering certificates}\label{sec:capacity}
+
+The proof of Proposition~\ref{prop:upper} certifies admissibility by a covering. We now show that this certificate cannot do better than the constant $r\rho_r$. For an integer $m\ge0$ let $H_r(m)$ be the largest length $L$ of a covering~\eqref{eq:cover} by at most $m$ primes (not necessarily the first $m$), and for real $X\ge1$ let $H^*_r(X)$ be the largest length of a covering by a set $Q$ with $P(Q)\le X$. The conclusion for $H_r^*$ is equivalent to the covering-modulus bound of Jiang~\cite[Proposition~5.1]{Jiang} together with Lemma~\ref{lem:construction}; we include the short proof to make precise what the certificate method can give.
+
+\begin{proposition}[Covering capacity]\label{prop:capacity}
+As $m\to\infty$ and $X\to\infty$,
+\begin{equation}\label{eq:capacity}
+H_r(m)\sim\zeta(r)\,m,\qquad H_r^*(X)\sim\zeta(r)\frac{\log X}{\log\log X}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $z$ with $\omega_r(z)<\rho_r$. As in the proof of Lemma~\ref{lem:coverprob}, the primes at most $z$ leave at least $\rho_rL-W_r(z)$ indices of an interval of length $L$ uncovered, and at most $m$ primes exceeding $z$ cover at most $L\,\omega_r(z)+m$ indices. A complete covering therefore has $(\rho_r-\omega_r(z))L\le m+W_r(z)$. In particular $H_r(m)$ is finite, and letting $m\to\infty$ and then $z\to\infty$ gives $\limsup H_r(m)/m\le1/\rho_r=\zeta(r)$. Lemma~\ref{lem:construction} gives the reverse inequality.
+
+Let $k(X)=\max\{m:P_m\le X\}$, so $k(X)\sim\log X/\log\log X$ by the prime number theorem. A set of primes with product at most $X$ has at most $k(X)$ elements, so $H_r^*(X)\le H_r(k(X))$; Lemma~\ref{lem:construction} with the first $k(X)$ primes gives the matching lower bound.
+\end{proof}
+
+Consequently the constant $r\rho_r$ in Proposition~\ref{prop:upper} cannot be lowered using only certificates satisfying the hypotheses $P(Q)\le y$ and $Ly^r\ge N$ of Lemma~\ref{lem:transfer}. Indeed, at $y=y_C(N)$,
+\[
+\frac{y^rH_r^*(y)}{N}\longrightarrow\frac{C}{r\rho_r},
+\]
+so for $C<r\rho_r$ no certificate of the required length exists. This is a limitation of the certificate, not a lower bound for $Y_r(N)$.
+
+\section{Dense intervals of \texorpdfstring{$r$}{r}-free integers}\label{sec:intervals}
+
+The extremal sets have a counterpart among actual intervals. For $X\ge2N$ let
+\[
+V_r(N;X)=\max_{\substack{x\in\Z\\ X\le x\le 2X-N}}\bigl|\Fr\cap(x,x+N]\bigr|,
+\]
+the largest number of $r$-free integers in an interval of length $N$ inside $[X,2X]$, and put $d_r=r^2(r\rho_r)^{1/r}/(r-1)$.
+
+\begin{corollary}[Dense intervals]\label{cor:intervals}
+Fix $\beta>d_r/r^{1/(r-1)}$ and $\varepsilon>0$. For all sufficiently large $N$ and every real $X\ge\exp(\beta U_r(N))$,
+\begin{equation}\label{eq:intervals}
+V_r(N;X)\ge\rho_rN+\Bigl[a_r\Bigl(r-\Bigl(\frac{d_r}{\beta}\Bigr)^{r-1}\Bigr)-\varepsilon\Bigr]T_r(N).
+\end{equation}
+Consequently, for every $0<\eta<ra_r$ there is $B=B(r,\eta)$ such that, for all large $N$, every block $[X,2X]$ with $X\ge\exp(BU_r(N))$ contains an interval of length $N$ with at least $\rho_rN+(ra_r-\eta)T_r(N)$ $r$-free integers.
+\end{corollary}
+
+The hypothesis on $\beta$ makes the bracket in~\eqref{eq:intervals} positive. This is an existence statement inside each large block, not a bound for every interval: it concerns exceptional positive deviations, not typical fluctuations. It rests on the following averaging lemma, an elementary quantitative form of the translation argument of~\cite[Sections~4.2--4.3]{vDT}. Put
+\[
+\alpha_r(z)=\prod_{p>z}(1-p^{-r})=\frac{\rho_r}{\rho_r(z)}.
+\]
+
+\begin{lemma}[Averaging along a residue class]\label{lem:averaging}
+Let $A\subseteq[N]$ miss a class modulo $p^r$ for every prime $p\le z$. If $X\ge2N$ and $W_r(z)\le X/4$, there is an integer $x\in[X,2X-N]$ with
+\begin{equation}\label{eq:averaging}
+|(x+A)\cap\Fr|\ge\alpha_r(z)|A|-O\Bigl(\frac{|A|\,W_r(z)}{X^{1-1/r}}\Bigr).
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:VM}
+0\le M_r(N)-V_r(N;X)\le(1-\alpha_r(z))M_r(N)+O\Bigl(\frac{NW_r(z)}{X^{1-1/r}}\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $W=W_r(z)$, and let $b_p$ be a class modulo $p^r$ missed by $A$ ($p\le z$). Choose $b$ modulo $W$ with $b\equiv-b_p\pmod{p^r}$ for all $p\le z$. Let $\mathcal K$ be the set of integers in $[X,2X-N]$ congruent to $b$ modulo $W$, and $K=|\mathcal K|$. Since the interval has length $X-N\ge X/2$, we have $K\ge X/(2W)-1\ge X/(4W)>0$. For $x\in\mathcal K$ and $a\in A$, the integer $x+a$ lies in $(0,2X]$ and is divisible by no $p^r$ with $p\le z$. Hence
+\[
+\one_{\Fr}(x+a)=\sum_{\substack{d\le(2X)^{1/r}\\ (d,W)=1}}\mu(d)\,\one_{d^r\mid x+a}.
+\]
+For $(d,W)=1$, exactly one class of the progression index modulo $d^r$ gives $d^r\mid x+a$, so the number of such $x\in\mathcal K$ is $K/d^r+O(1)$. Therefore, uniformly in $a\in A$,
+\[
+\frac1K\sum_{x\in\mathcal K}\one_{\Fr}(x+a)=\sum_{\substack{d\le(2X)^{1/r}\\(d,W)=1}}\frac{\mu(d)}{d^r}+O\Bigl(\frac{X^{1/r}}{K}\Bigr)=\alpha_r(z)+O\bigl(X^{1/r}K^{-1}+X^{(1-r)/r}\bigr),
+\]
+where we completed the absolutely convergent series $\sum_{(d,W)=1}\mu(d)d^{-r}=\alpha_r(z)$. Both error terms are $O(WX^{-(1-1/r)})$. Summing over $a\in A$ and choosing $x$ at least as good as the average proves~\eqref{eq:averaging}.
+
+For~\eqref{eq:VM}, apply~\eqref{eq:averaging} to an admissible $A$ of size $M_r(N)$: the translate $x+A$ lies in $(x,x+N]$, which gives the upper inequality. Conversely, for every integer $x$ the set $\{a\in[N]:x+a\in\Fr\}$ misses the class $-x$ modulo every $p^r$, so it is admissible and has at most $M_r(N)$ elements.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:intervals}]
+Fix $c$ with $0<c<(r-1)\beta/r^2$ and put $z=cU_r(N)$. By the prime number theorem $\log W_r(z)=r\vartheta(z)=(rc+o(1))U_r(N)$, where $\vartheta(z)=\sum_{p\le z}\log p$. For $X\ge\exp(\beta U_r(N))$ the error term in~\eqref{eq:VM} is at most
+\[
+\exp\Bigl(\log N+(rc+o(1))U_r(N)-\tfrac{r-1}{r}\beta U_r(N)\Bigr)=o(1),
+\]
+uniformly in $X$, because $rc<(r-1)\beta/r$ and $U_r(N)/\log N\to\infty$; the other hypotheses of Lemma~\ref{lem:averaging} hold as well. By Theorem~\ref{thm:main}, for each fixed $\delta>0$ and large $N$ we have $M_r(N)\ge\rho_rN+(ra_r-\delta)T_r(N)$, and by~\eqref{eq:tail}, $\alpha_r(z)\rho_rN=\rho_rN-(\frac{r\rho_r}{r-1}c^{1-r}+o(1))T_r(N)$. Hence
+\[
+V_r(N;X)\ge\alpha_r(z)M_r(N)-o(1)\ge\rho_rN+\Bigl(ra_r-\delta-\frac{r\rho_r}{r-1}c^{1-r}+o(1)\Bigr)T_r(N).
+\]
+Take $c$ close to $(r-1)\beta/r^2$ and $\delta$ small. The identity
+\[
+\frac{r\rho_r}{r-1}\Bigl(\frac{(r-1)\beta}{r^2}\Bigr)^{1-r}=a_r\Bigl(\frac{d_r}{\beta}\Bigr)^{r-1}
+\]
+proves~\eqref{eq:intervals}. For the final assertion take $\beta$ large and then $\varepsilon$ small.
+\end{proof}
+
+The loss from the primes above $z$ is kept in~\eqref{eq:VM}; at the scale of the corollary it is of the same order as $T_r(N)$, with a coefficient that becomes small as $\beta$ grows. The corollary does not claim that a maximising pattern is realised exactly at this height.
+
+\section{Admissible sets close to the squarefree integers}\label{sec:rigidity}
+
+In this section $r=2$. Write $S_N=\mathcal F_2\cap[N]$ for the squarefree integers up to $N$, and $D(A)=D_2(A)$, $G(A)=G_2(A)$ for the numbers of squarefree integers removed and non-squarefree integers added (Section~\ref{sec:main}). The point is that an admissible set cannot drift far from $S_N$ at no cost: if it loses few squarefree integers, it must miss the class $0$ modulo $p^2$ for every small prime $p$.
+
+For a prime $p$ let
+\[
+m_p(N)=\min_{1\le a<p^2}\bigl|\{n\in S_N:n\equiv a\pmod{p^2}\}\bigr|,
+\]
+the fewest squarefree integers up to $N$ in a nonzero class modulo $p^2$.
+
+\begin{lemma}[Forcing the zero class]\label{lem:forcing}
+Let $A\subseteq[N]$ be $2$-admissible. If $D(A)<m_p(N)$, then $A$ contains no multiple of $p^2$. Consequently, if $D(A)<m_p(N)$ for every prime $p\le z$, then
+\begin{equation}\label{eq:forcing}
+A\subseteq B_2(N,z),\qquad G(A)\le|B_2(N,z)|-Q_2(N)\le N\sum_{p>z}p^{-2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $b$ be a class modulo $p^2$ missed by $A$. If $b\ne0$, then every squarefree integer up to $N$ in the class $b$ was removed, so $D(A)\ge m_p(N)$, a contradiction. Hence $A$ misses the class $0$. Applying this for each $p\le z$ gives $A\subseteq B_2(N,z)$. Every non-squarefree element of $B_2(N,z)$ is divisible by $p^2$ for some $p>z$, which gives the last bound.
+\end{proof}
+
+To use this lemma we need a lower bound for $m_p(N)$. The following elementary count suffices for primes up to a small multiple of $N^{1/3}$.
+
+\begin{lemma}[Squarefree integers modulo $p^2$]\label{lem:sfap}
+There is an absolute constant $C_0$ such that for every $N\ge1$, every prime $p$ and every $1\le a<p^2$,
+\begin{equation}\label{eq:sfap}
+\Bigl|\,\bigl|\{n\in S_N:n\equiv a\pmod{p^2}\}\bigr|-\frac{\rho_2N}{p^2-1}\Bigr|\le C_0\Bigl(N^{1/3}+\frac{N^{2/3}}{p^2}\Bigr).
+\end{equation}
+Consequently there are constants $c_0>0$ and $N_0$ such that $m_p(N)\ge\rho_2N/(2p^2)$ for all $N\ge N_0$ and all primes $p\le c_0N^{1/3}$.
+\end{lemma}
+
+\begin{proof}
+We may assume $N\ge8$. Put $M=N^{1/3}$.
+
+\emph{Classes coprime to $p$.} Let $p\nmid a$ and $q=p^2$. If $\ell^2\mid n$ and $n\equiv a\pmod q$, then $p\nmid\ell$. Hence, writing $A_\ell=|\{n\le N:n\equiv a\ (\mathrm{mod}\ q),\ \ell^2\mid n\}|$,
+\[
+\bigl|\{n\in S_N:n\equiv a\ (\mathrm{mod}\ q)\}\bigr|=\sum_{n\le N,\ n\equiv a\,(q)}\ \sum_{\ell^2\mid n}\mu(\ell)=\sum_{p\nmid\ell}\mu(\ell)A_\ell.
+\]
+For $p\nmid\ell$ the two conditions define one class modulo $q\ell^2$, so $A_\ell=N/(q\ell^2)+O(1)$. The terms with $\ell\le M$ contribute
+\[
+\frac Nq\sum_{\ell\le M,\ p\nmid\ell}\frac{\mu(\ell)}{\ell^2}+O(M)=\frac Nq\cdot\frac{\rho_2}{1-p^{-2}}+O\Bigl(\frac{N}{qM}+M\Bigr)=\frac{\rho_2N}{p^2-1}+O\Bigl(\frac{N}{qM}+M\Bigr).
+\]
+The terms with $\ell>M$ are bounded in absolute value by the number of pairs $(\ell,j)$ with $\ell>M$, $\ell^2j\le N$ and $\ell^2j\equiv a\pmod q$. For such a pair, $j\le N/M^2$, $p\nmid j$, and $\ell^2\equiv a\bar j\pmod q$, where $\bar j$ is an inverse of $j$. A unit has at most two square roots modulo $p^2$ (also for $p=2$), so for fixed $j$ the number of admissible $\ell\le\sqrt{N/j}$ is at most $2(\sqrt{N/j}/q+1)$. Summing over $j\le N/M^2$ gives at most
+\[
+\frac{2\sqrt N}{q}\sum_{j\le N/M^2}j^{-1/2}+\frac{2N}{M^2}\le\frac{4N}{qM}+\frac{2N}{M^2}.
+\]
+With $M=N^{1/3}$ all error terms are $O(N^{1/3}+N^{2/3}/p^2)$.
+
+\emph{Classes divisible by $p$.} Let $a=pc$ with $p\nmid c$ (as $p^2\nmid a$). Then $n\equiv a\pmod{p^2}$ means $n=pk$ with $k\equiv c\pmod p$, and $n$ is squarefree exactly when $k$ is squarefree (the condition $p\nmid k$ is automatic). So we must count squarefree $k\le N/p$ with $k\equiv c\pmod p$. The same argument, with modulus $p$ instead of $p^2$ and $N/p$ instead of $N$ (and at most two square roots modulo $p$), gives the main term $\frac{N/p}{p}\cdot\frac{\rho_2}{1-p^{-2}}=\frac{\rho_2N}{p^2-1}$ with error $O(M+N/(p^2M)+N/(pM^2))=O(N^{1/3}+N^{2/3}/p^2)$.
+
+\emph{The lower bound.} By~\eqref{eq:sfap}, $m_p(N)\ge\rho_2N/p^2-C_0N^{1/3}-C_0N^{2/3}/p^2$. Each error term is at most $\rho_2N/(4p^2)$ once $p^2\le\rho_2N^{2/3}/(4C_0)$ and $N^{1/3}\ge4C_0/\rho_2$.
+\end{proof}
+
+\begin{theorem}[Admissible sets near the squarefree integers]\label{thm:rigidity}
+For every $2$-admissible $A\subseteq[N]$ with $N\ge3$,
+\begin{equation}\label{eq:rigidity}
+G(A)\ll\frac{N^{2/3}}{\log N}+\frac{\sqrt{N\,(D(A)+1)}}{\log\bigl(2+N/(D(A)+1)\bigr)}.
+\end{equation}
+In particular $E_2(N)\ll N^{2/3}/\log N$. More explicitly, with $c_0$ and $N_0$ from Lemma~\ref{lem:sfap}: if $N\ge N_0$, $2\le z\le c_0N^{1/3}$ and $D(A)<\rho_2N/(2z^2)$, then $A\subseteq B_2(N,z)$.
+\end{theorem}
+
+\begin{proof}
+The explicit assertion follows from Lemmas~\ref{lem:forcing} and~\ref{lem:sfap}, since $m_p(N)\ge\rho_2N/(2p^2)\ge\rho_2N/(2z^2)>D(A)$ for $p\le z$. Put $D=D(A)$ and
+\[
+z=\min\Bigl\{c_0N^{1/3},\ \sqrt{\rho_2N/(4(D+1))}\Bigr\}.
+\]
+Suppose first $N\ge N_0$ and $z\ge2$. Then $D<\rho_2N/(2z^2)$, so~\eqref{eq:forcing} and $\sum_{p>z}p^{-2}\ll1/(z\log z)$ give $G(A)\ll N/(z\log z)$. If $z=c_0N^{1/3}$ this is $\ll N^{2/3}/\log N$. Otherwise $N/z\asymp\sqrt{N(D+1)}$ and $\log z\asymp\log(2+N/(D+1))$, since $N/(D+1)=4z^2/\rho_2$ is bounded below. If $z<2$ and $N$ is large, then $D+1>\rho_2N/16$, the second term of~\eqref{eq:rigidity} is $\gg N$, and the trivial bound $G(A)\le N$ suffices. The finitely many $N<N_0$ are absorbed into the implied constant. Taking $D=0$ gives the bound for $E_2(N)$.
+\end{proof}
+
+For comparison, Selberg's bound (Appendix~\ref{app:selberg}) gives $E_2(N)\le M_2(N)-Q_2(N)\ll N^{2/3}$, so insisting on keeping every squarefree integer saves at least a logarithm; Theorem~\ref{thm:rigidity} does not improve the bound for the unrestricted $M_2(N)$. The gap between~\eqref{eq:main2} and $E_2(N)\ll N^{2/3}/\log N$ is still a power of $N$. The argument controls closeness to the particular set $S_N$; it does not show that the extremal sets for $M_2(N)$ are close to $S_N$.
+
+\begin{remark}[Larger ranges of $p$]\label{rem:nunes}
+The exponent $2/3$ in~\eqref{eq:rigidity} comes only from the range $p\le c_0N^{1/3}$ in Lemma~\ref{lem:sfap}. If, for some $\theta\in(1/3,1/2)$, one had $m_p(N)\gg N/p^2$ uniformly for primes $p\le N^\theta$, the same proof would give $G(A)\ll_\theta N^{1-\theta}/\log N+\sqrt{N(D+1)}/\log(2+N/(D+1))$. For the classes divisible by $p$ this follows from Nunes's theorem~\cite{Nunes} on squarefree integers in progressions to squarefree moduli $q\le X^{25/36-\varepsilon}$, applied to the prime modulus $p$. The obstruction is the classes coprime to $p$, which involve the non-squarefree modulus $p^2$. Mangerel~\cite[Section~1]{Mangerel} records the range $q\le X^{25/36-\varepsilon}$ for all moduli; if that range holds for the moduli $p^2$, one may take any $\theta<25/72$, giving the exponent $47/72+\varepsilon$ in~\eqref{eq:rigidity}. The theorem proved in~\cite{Nunes} assumes a squarefree modulus, so we do not use this here.
+\end{remark}
+
+\section{Typical size at an admissible cutoff}\label{sec:typical}
+
+Averaging over profiles, as in Corollary~\ref{cor:exact}, can be strengthened to a statement about the proportion of profiles. Recall $\kappa_r(C)=\frac{r\rho_r}{r-1}C^{-(r-1)/r}$ from~\eqref{eq:gain}. All proportions refer to independent uniform classes; different profiles can give the same set, so this is not the uniform measure on admissible subsets.
+
+\begin{theorem}[Typical size and Gaussian fluctuations]\label{thm:typical}
+Fix $C>r\rho_r$ and let $y=y_C(N)$. For all sufficiently large $N$ every $S_y(\bb)$ is admissible, and for all $\varepsilon,B>0$,
+\begin{equation}\label{eq:concentration}
+\PP\Bigl(\Bigl|\frac{|S_y(\bb)|-\rho_rN}{T_r(N)}-\kappa_r(C)\Bigr|>\varepsilon\Bigr)\ll_{C,\varepsilon,B}N^{-B}.
+\end{equation}
+Moreover, with the constant $\sigma_r>0$ given by~\eqref{eq:sigma},
+\begin{equation}\label{eq:clt}
+\frac{|S_y(\bb)|-N\rho_r(y)}{\sigma_rN^{1/(2r)}}\xrightarrow{\ d\ }\mathcal N(0,1),\qquad\Var|S_y(\bb)|\sim\sigma_r^2N^{1/r},
+\end{equation}
+where $\mathcal N(0,1)$ is the standard normal distribution and the arrow denotes convergence in distribution.
+\end{theorem}
+
+Thus at this cutoff almost all profiles give an excess of order $T_r(N)$, while their fluctuations are of the smaller order $N^{1/(2r)}$. These are unmodified profiles; the larger constant of Theorem~\ref{thm:main} needs deletions from profiles at a smaller cutoff. The Gaussian limit is centred at the exact mean $N\rho_r(y)$; the approximation $\rho_rN+\kappa_r(C)T_r(N)$ is not accurate on the fluctuation scale.
+
+\subsection{The full random sieve}
+
+Choose independent uniform classes $b_q$ modulo $q^r$ for \emph{all} primes $q$ on one probability space. For $y\ge1$ let
+\[
+X_y=\sum_{n\le N}\prod_{q\le y}\one\{n\not\equiv b_q\ (\mathrm{mod}\ q^r)\}=|S_y(\bb)|,\qquad X_\infty=\sum_{n\le N}\prod_{q}\one\{n\not\equiv b_q\ (\mathrm{mod}\ q^r)\}.
+\]
+Then $X_y$ decreases to $X_\infty$ as $y\to\infty$. Let $\mathcal G_y$ be the $\sigma$-algebra generated by the classes with $q\le y$, and $\alpha_y=\alpha_r(y)=\rho_r/\rho_r(y)$. Independence gives
+\begin{equation}\label{eq:condexp}
+\E(X_\infty\mid\mathcal G_y)=\alpha_yX_y,\qquad\E(X_\infty-\rho_rN\mid\mathcal G_y)=\alpha_y\bigl(X_y-N\rho_r(y)\bigr).
+\end{equation}
+
+The variable $X_\infty$ has the same distribution as the number of $r$-free integers in a random interval of length $N$, in the following sense. For distinct $h_1,\dots,h_k$, independence gives
+\[
+\E\prod_{i\le k}\prod_q\one\{h_i\not\equiv b_q\}=\prod_q\Bigl(1-\frac{\nu_q(h)}{q^r}\Bigr),
+\]
+where $\nu_q(h)$ is the number of distinct classes among $h_1,\dots,h_k$ modulo $q^r$; and by Mirsky's theorem~\cite{Mirsky} the same product is the density of $x$ with $x+h_1,\dots,x+h_k$ all $r$-free. Hence every moment of $X_\infty-\rho_rN$ equals the limit as $X\to\infty$ of the corresponding moment of $|\Fr\cap(x,x+N]|-\rho_rN$ for $x$ uniform in $[X]$. These limits are the moments studied by Gorodetsky, Mangerel and Rodgers~\cite{GMR} for $\mathfrak B$-free integers, with $\mathfrak B=\{q^r:q\text{ prime}\}$. The multiplicative semigroup generated by $\mathfrak B$ is $\{n^r:n\ge1\}$, whose counting function $\lfloor x^{1/r}\rfloor$ is regularly varying with index $1/r$. Their results~\cite[Proposition~1.9 and Theorem~1.10]{GMR} therefore give, for each fixed integer $k\ge1$,
+\begin{equation}\label{eq:GMR}
+\E|X_\infty-\rho_rN|^{2k}\ll_kN^{k/r},\qquad\Var X_\infty\sim\sigma_r^2N^{1/r},\qquad\frac{X_\infty-\rho_rN}{\sigma_rN^{1/(2r)}}\xrightarrow{\ d\ }\mathcal N(0,1),
+\end{equation}
+the last by the method of moments. Specialising their variance formula gives
+\begin{equation}\label{eq:sigma}
+\sigma_r^2=\zeta\Bigl(2-\frac1r\Bigr)\frac{(2\pi)^{1/r}}{\pi^2}\cos\Bigl(\frac{\pi}{2r}\Bigr)\Gamma\Bigl(1-\frac1r\Bigr)\prod_q\Bigl(1-\frac2{q^r}+\frac2{q^{r+1}}-\frac1{q^2}\Bigr),
+\end{equation}
+where $\Gamma(u)=\int_0^\infty t^{u-1}e^{-t}\,dt$. Every factor is positive and the product converges. For $r=2$ this is Hall's constant $\sigma_2^2=\pi^{-1}\zeta(3/2)\prod_q(1-3q^{-2}+2q^{-3})\approx0.2384$; the accompanying scripts confirm~\eqref{eq:sigma} numerically for $r=2,3$ by computing $\Var X_\infty$ exactly from its pair correlations.
+
+\subsection{Comparison with the truncated sieve}
+
+\begin{lemma}[Uniform moments]\label{lem:moments}
+For each fixed integer $k\ge1$, uniformly in $y\ge1$,
+\[
+\E|X_y-N\rho_r(y)|^{2k}\ll_kN^{k/r}.
+\]
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:condexp} and the conditional Jensen inequality, the left side is at most $\alpha_y^{-2k}\E|X_\infty-\rho_rN|^{2k}$. Since $\alpha_y\ge\rho_r>0$, \eqref{eq:GMR} finishes the proof.
+\end{proof}
+
+\begin{lemma}[Mean-square truncation error]\label{lem:truncation}
+Let $x=N^{1/r}$ and $2\le y\le x$. Then
+\begin{equation}\label{eq:truncation}
+\E|X_\infty-\alpha_yX_y|^2\ll x\sum_{y<q\le x}\frac1q+N\sum_{q>x}\frac1{q^r}.
+\end{equation}
+At $y=y_C(N)$ with any fixed $C>0$, this is $O_C(N^{1/r}\log\log N/\log N)=o(N^{1/r})$.
+\end{lemma}
+
+\begin{proof}
+First replace $\infty$ by a finite cutoff $v\ge y$. For squarefree $d$ put
+\[
+\mathcal R_r(d)=\{a\in\Z:1\le a<d^r,\ q^r\nmid a\text{ for every }q\mid d\},\qquad\Phi_N(t)=\sum_{n=1}^Ne^{2\pi int}.
+\]
+Expanding each factor $\one\{n\not\equiv b_q\}$ in additive characters of $\Z/q^r\Z$ and applying Parseval's identity on $\prod_{q\le v}\Z/q^r\Z$ gives
+\begin{equation}\label{eq:parseval}
+\Var X_v=\rho_r(v)^2\sum_{\substack{d\mid\prod_{q\le v}q\\ d>1}}\frac{1}{J_r(d)^2}\sum_{a\in\mathcal R_r(d)}\bigl|\Phi_N(a/d^r)\bigr|^2.
+\end{equation}
+Indeed, the Fourier coefficient of $b\mapsto\one\{n\not\equiv b\ (\mathrm{mod}\ q^r)\}$ is $1-q^{-r}$ at the trivial character and has absolute value $q^{-r}$ at every other character; grouping characters by the set of primes where they are nontrivial gives~\eqref{eq:parseval}.
+
+Conditioning on $\mathcal G_y$ keeps exactly the terms of~\eqref{eq:parseval} with all prime factors of $d$ at most $y$. Hence $\E|X_v-(\rho_r(v)/\rho_r(y))X_y|^2$ is the part of~\eqref{eq:parseval} with $d$ having a prime factor exceeding $y$. For each $d$, $\rho_r(v)/J_r(d)\le d^{-r}$. If $s$ is the least nonnegative residue of $N$ modulo $d^r$, orthogonality gives
+\[
+\sum_{a=1}^{d^r-1}|\Phi_N(a/d^r)|^2=s(d^r-s)\le\min(d^{2r},Nd^r).
+\]
+Allowing all multiples of each prime $q>y$, the residual variance is therefore at most
+\[
+\sum_{q>y}\sum_{j\ge1}\min\Bigl(1,\frac{N}{(qj)^r}\Bigr)\ll x\sum_{y<q\le x}\frac1q+N\sum_{q>x}\frac1{q^r},
+\]
+splitting the inner sum at $j=x/q$ when $q\le x$, and using $\sum_jj^{-r}=\zeta(r)$ when $q>x$. The bound does not depend on $v$; let $v\to\infty$ by bounded convergence. At $y=y_C(N)$ we have $\log(x/y)=O(\log\log N)$ and $\log y\asymp\log N$, so $\sum_{y<q\le x}1/q\ll\log\log N/\log N$ and $\sum_{q>x}q^{-r}\ll x^{1-r}/\log x$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:typical}]
+Admissibility is Proposition~\ref{prop:upper}. By~\eqref{eq:gain}, $N\rho_r(y)=\rho_rN+(\kappa_r(C)+o(1))T_r(N)$, so for fixed $\varepsilon>0$ and large $N$ the event in~\eqref{eq:concentration} is contained in $\{|X_y-N\rho_r(y)|>\varepsilon T_r(N)/2\}$. Lemma~\ref{lem:moments} and Markov's inequality bound its probability by $O_{k,\varepsilon}(N^{k/r}/T_r(N)^{2k})=N^{-k/r+o(1)}$; take an integer $k>rB$.
+
+Put $R_y=X_\infty-\alpha_yX_y$. Its conditional expectation given $\mathcal G_y$ is $0$, so it is orthogonal to every $\mathcal G_y$-measurable variable, and
+\[
+\Var X_\infty=\alpha_y^2\Var X_y+\E|R_y|^2.
+\]
+Since $\alpha_y\to1$, \eqref{eq:GMR} and Lemma~\ref{lem:truncation} give the variance asymptotic. The same lemma shows $R_y/N^{1/(2r)}\to0$ in probability. Writing $X_y-N\rho_r(y)=\alpha_y^{-1}\bigl((X_\infty-\rho_rN)-R_y\bigr)$ and using~\eqref{eq:GMR} and Slutsky's theorem gives the Gaussian limit.
+\end{proof}
+
+The distributional statements~\eqref{eq:concentration} and~\eqref{eq:clt} hold at $y_C(N)$ for every fixed $C>0$, without the admissibility assertion. By Theorem~\ref{thm:cutoff}, for $C<(r-1)\rho_r$ almost all profiles are inadmissible although their sizes obey the same concentration and Gaussian laws; the size of a sifted set alone does not decide the cutoff problem.
+
+\appendix
+
+\section{The Selberg upper bound}\label{app:selberg}
+
+For completeness we prove
+\begin{equation}\label{eq:selberg}
+M_r(N)\le\rho_rN+O\bigl(N^{2/(r+1)}\bigr).
+\end{equation}
+For squares, Helfgott~\cite{Helfgott} explains the corresponding bound for intervals; the argument below works directly for arbitrary missing classes.
+
+For real $R\ge1$ let
+\[
+Z_r(R)=\sum_{d\le R}\frac{\mu(d)^2}{J_r(d)},
+\]
+and for squarefree $d\le R$ define the Selberg weights
+\[
+\lambda_d=\frac{\mu(d)\,d^r}{J_r(d)\,Z_r(R)}\sum_{\substack{k\le R/d\\(k,d)=1}}\frac{\mu(k)^2}{J_r(k)},
+\]
+with $\lambda_d=0$ for all other $d$. Then $\lambda_1=1$. Moreover $|\lambda_d|\le1$: grouping the $k\le R$ in $Z_r(R)$ according to $(k,d)$ gives
+\[
+Z_r(R)\ge\sum_{e\mid d}\frac{1}{J_r(e)}\sum_{\substack{k\le R/d\\(k,d)=1}}\frac{\mu(k)^2}{J_r(k)}=\frac{d^r}{J_r(d)}\sum_{\substack{k\le R/d\\(k,d)=1}}\frac{\mu(k)^2}{J_r(k)}.
+\]
+
+Let $A\subseteq[N]$ be admissible, let $b_p$ be a class modulo $p^r$ missed by $A$, and for squarefree $d$ let $\mathcal E_d$ be the set of integers lying in the class $b_p$ for every $p\mid d$, with $\mathcal E_1=\Z$. By the Chinese remainder theorem $\mathcal E_d$ is one class modulo $d^r$, and $\mathcal E_d\cap\mathcal E_e=\mathcal E_{\operatorname{lcm}(d,e)}$. Every $n\in A$ lies in $\mathcal E_d$ only for $d=1$, so
+\[
+\one_A(n)\le\Bigl(\sum_{d\le R}\lambda_d\one_{\mathcal E_d}(n)\Bigr)^2\qquad(n\in\Z).
+\]
+Summing over $n\le N$ and using $|\lambda_d|\le1$,
+\[
+|A|\le N\sum_{d,e\le R}\frac{\lambda_d\lambda_e}{\operatorname{lcm}(d,e)^r}+O(R^2).
+\]
+Put $u_t=\sum_{t\mid d\le R}\lambda_d/d^r$. M\"obius inversion gives $u_t=\mu(t)/(J_r(t)Z_r(R))$ for squarefree $t\le R$ and $u_t=0$ otherwise. Using $1/\operatorname{lcm}(d,e)^r=(d,e)^r/(de)^r$ and $\sum_{t\mid n}J_r(t)=n^r$,
+\[
+\sum_{d,e\le R}\frac{\lambda_d\lambda_e}{\operatorname{lcm}(d,e)^r}=\sum_{t\le R}J_r(t)u_t^2=\frac{1}{Z_r(R)}.
+\]
+Finally $Z_r(\infty)=\prod_p(1+(p^r-1)^{-1})=\zeta(r)$ and $Z_r(\infty)-Z_r(R)=O(R^{1-r})$, so $|A|\le\rho_rN+O(NR^{1-r}+R^2)$. The choice $R=N^{1/(r+1)}$ proves~\eqref{eq:selberg}.
+
+\section{Computational checks}\label{app:computations}
+
+The repository accompanying this paper contains Python scripts (using only \texttt{numpy} and \texttt{scipy}) that test the finite statements exactly and the asymptotic ones numerically. They check, among other things:
+\begin{itemize}[leftmargin=2em]
+\item the constants $a_r$, $ra_r$, $\kappa_r(C)$, $K_r=\pi/\sin(\pi/r)$, the coefficient algebra in Lemma~\ref{lem:budget}, Proposition~\ref{prop:controlled} and Corollary~\ref{cor:intervals}, and the closed form in Corollary~\ref{cor:budget};
+\item the coverings of Lemma~\ref{lem:construction}, the transfer of Lemma~\ref{lem:transfer}, and the finite capacity inequality behind Proposition~\ref{prop:capacity};
+\item exact values of $Y_2(N)$, $M_2(N)$ and $E_2(N)$ for $N\le250$ by exhaustive search, and the identity~\eqref{eq:added};
+\item the deletion algorithm of Lemma~\ref{lem:deletion}, run on random profiles for $r=2,3$, with admissibility of the output and the deletion budget verified;
+\item the Parseval formula~\eqref{eq:parseval} and the identity~\eqref{eq:condexp} in exact rational arithmetic, and the variance constant~\eqref{eq:sigma} for $r=2,3$;
+\item the Selberg weights ($\lambda_1=1$, $|\lambda_d|\le1$, quadratic form $=1/Z_r(R)$), the inequality chain in Lemma~\ref{lem:coverprob}, and Lemma~\ref{lem:sfap} for $N=10^7$ and all $p\le N^{1/3}$.
+\end{itemize}
+
+\section*{Declarations}
+
+\noindent\textbf{Funding.} No external funding was received for this work.
+
+\noindent\textbf{Competing interests.} The author declares no competing interests.
+
+\noindent\textbf{Data and code availability.} All results are proved in the article. Verification code is available at \url{https://github.com/ramanujamath/power-free-admissible-sets}.
+
+\noindent\textbf{Use of AI tools.} AI tools assisted with literature searches, the development and checking of mathematical arguments, verification code, and manuscript preparation. Responsibility for the content rests with the author.
+
+\begin{thebibliography}{99}
+
+\bibitem{vDT}
+W.~van Doorn and T.~Tao, Growth rates of sequences governed by the squarefree properties of their translates, \emph{Acta Arith.} \textbf{224} (2026), 173--195. doi:10.4064/aa251207-28-5. arXiv:2512.01087.
+
+\bibitem{GMR}
+O.~Gorodetsky, A.~P.~Mangerel and B.~Rodgers, Squarefrees are Gaussian in short intervals, \emph{J. Reine Angew. Math.} \textbf{795} (2023), 1--44. doi:10.1515/crelle-2022-0066. arXiv:2112.12234.
+
+\bibitem{Grimmett}
+G.~Grimmett, Large deviations in the random sieve, \emph{Math. Proc. Cambridge Philos. Soc.} \textbf{121} (1997), 519--530. doi:10.1017/S0305004196001594.
+
+\bibitem{Helfgott}
+H.~A.~Helfgott, answer to ``Square-free numbers in an interval'', MathOverflow question 429365, 3 September 2022.
+
+\bibitem{Ho}
+B.~S.~Ho, A squarefree lower bound for Erd\H{o}s problem 675, note, 18 April 2026.
+
+\bibitem{Jiang}
+X.~Jiang, The density of long runs of non-$r$-free integers, arXiv:2609.09221v3, 15 September 2026.
+
+\bibitem{Kitamura}
+K.~Kitamura, Admissible sets modulo prime squares, Lean development and computational supplements, GitHub repository, version 78a0a7526502 (accessed 31 October 2026).
+
+\bibitem{Mangerel}
+A.~P.~Mangerel, Squarefree integers in arithmetic progressions to smooth moduli, \emph{Forum Math. Sigma} \textbf{9} (2021), e72. doi:10.1017/fms.2021.67.
+
+\bibitem{Mirsky}
+L.~Mirsky, Arithmetical pattern problems relating to divisibility by $r$th powers, \emph{Proc. London Math. Soc. (2)} \textbf{50} (1949), 497--508.
+
+\bibitem{Nunes}
+R.~M.~Nunes, On the least squarefree number in an arithmetic progression, \emph{Mathematika} \textbf{63} (2017), 483--498. doi:10.1112/S0025579317000043. arXiv:1605.03347.
+
+\end{thebibliography}
+
+\end{document}
